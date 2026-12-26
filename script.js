@@ -52,59 +52,6 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   items.forEach(item => item.classList.add('visible'));
 }
 
-// Optional, quiet UI sound; never starts until a visitor explicitly enables it.
-const soundButtons = document.querySelectorAll('.sound-toggle');
-let soundEnabled = false;
-try { soundEnabled = localStorage.getItem('dv-camp-sound') === 'on'; } catch (_) {}
-let audioContext;
-function syncSoundButtons() {
-  soundButtons.forEach(button => {
-    button.setAttribute('aria-pressed', String(soundEnabled));
-    button.setAttribute('aria-label', soundEnabled ? 'Turn sound effects off' : 'Turn sound effects on');
-    const label = button.querySelector('.sound-label');
-    if (label) label.textContent = soundEnabled ? 'Sound on' : 'Sound off';
-  });
-}
-function playUiSound(isPrimary = false) {
-  if (!soundEnabled) return;
-  try {
-    const AudioApi = window.AudioContext || window.webkitAudioContext;
-    if (!AudioApi) return;
-    audioContext ??= new AudioApi();
-    if (audioContext.state === 'suspended') audioContext.resume();
-    const now = audioContext.currentTime;
-    const tone = (frequency, endFrequency, startAt, duration, volume, type = 'sine') => {
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      oscillator.type = type;
-      oscillator.frequency.setValueAtTime(frequency, startAt);
-      oscillator.frequency.exponentialRampToValueAtTime(endFrequency, startAt + duration * .72);
-      gain.gain.setValueAtTime(.0001, startAt);
-      gain.gain.exponentialRampToValueAtTime(volume, startAt + .008);
-      gain.gain.exponentialRampToValueAtTime(.0001, startAt + duration);
-      oscillator.connect(gain);
-      gain.connect(audioContext.destination);
-      oscillator.start(startAt);
-      oscillator.stop(startAt + duration + .01);
-    };
-    tone(620, 470, now, .085, .018);
-    if (isPrimary) tone(790, 640, now + .055, .105, .012, 'sine');
-  } catch (_) {
-    // Audio is decorative only: continue normally if a device blocks Web Audio.
-  }
-}
-syncSoundButtons();
-soundButtons.forEach(button => button.addEventListener('click', () => {
-  soundEnabled = !soundEnabled;
-  try { localStorage.setItem('dv-camp-sound', soundEnabled ? 'on' : 'off'); } catch (_) {}
-  syncSoundButtons();
-  if (soundEnabled) playUiSound();
-}));
-document.addEventListener('click', event => {
-  const control = event.target.closest('.button, .menu-toggle, .faq-item summary, .article-next');
-  if (control) playUiSound(control.classList.contains('button'));
-}, true);
-
 // Give readers a quiet sense of progress through longer articles.
 const story = document.querySelector('.article-shell article');
 const progress = document.querySelector('.reading-progress span');

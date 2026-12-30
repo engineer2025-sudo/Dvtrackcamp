@@ -1,0 +1,15 @@
+{
+  "name": "dv-track-xc-camp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dougherty Valley Track/XC Camp website and future registration platform",
+  "main": "server.js",
+  "scripts": {
+    "build": "node --check server.js && node --check script.js",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

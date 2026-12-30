@@ -1,32 +1,40 @@
 # Dougherty Valley Track/XC Camp
 
-Responsive, multi-page static site. Start the preview with `python3 -m http.server 8000 --bind 0.0.0.0` from this directory.
+Responsive multi-page camp website with a minimal Node.js server foundation for future registration features. The current app serves the site and a privacy-safe health endpoint only. **It does not accept registrations, collect personal data, send email, or take payments.**
 
 ## Pages
 
-- `index.html` — camp overview and enrollment CTA
-- `articles.html` — Articles index
-- `running-benefits.html` — evidence-aware youth running and activity article (CDC source linked in-page)
-- `college-running.html` — college varsity/club pathways overview (NCAA and NIRCA linked in-page)
-- `track-vs-cross-country.html` — a plain-language guide to the two sports
-- `team.html` — cofounders and CTO profile placeholders
-- `assets/DV-Track-XC-Camp-Poster.pdf` — organizer-provided camp poster, linked for download on the homepage
+- `index.html` — camp overview, workout examples, team preview, and interest form
+- `articles.html` — running articles index
+- `running-benefits.html` — evidence-aware youth activity article (CDC source linked in-page)
+- `college-running.html` — varsity/club college running overview (NCAA and NIRCA linked in-page)
+- `track-vs-cross-country.html` — plain-language guide to the two sports
+- `team.html` — organizer-provided profiles and photos
+- `assets/DV-Track-XC-Camp-Poster.pdf` — organizer-provided camp poster, downloadable from the homepage
+
+## Run locally
+
+Requires Node.js 20 or newer; there are no third-party packages to install.
+
+```bash
+npm test
+npm start
+```
+
+Open `http://localhost:3000`. The server uses `PORT` when the host provides it and binds to `0.0.0.0` for hosting. To stop it, press `Ctrl+C`.
+
+## Runtime and endpoints
+
+`server.js` safely serves the current HTML/CSS/JS/image/PDF files with basic security headers. `GET /api/health` returns a simple health check. `server.test.js` covers the homepage, health route, assets, forbidden paths, and unsupported methods. `npm run build` performs syntax checks.
+
+This is only a foundation. There is no database, registration API, admin account, payment integration, or transactional email yet. Do not collect card or sensitive youth information with this version. See [`docs/platform-architecture.md`](docs/platform-architecture.md) for recommended GoDaddy, Stripe Checkout, transactional email, database, and staged launch planning.
 
 ## Camp details and publishing notes
 
-Edit the content in `index.html` to update the interest form, contact information, Instagram posts, and program details. Dates/times, pricing, exact venue address, and final enrollment steps are still TBD. The interest form is an inquiry only, not confirmed enrollment.
+Edit `index.html` to update the interest form, contact information, Instagram posts, and program details. Dates/times, pricing, exact venue address, facility permission, and final enrollment steps are still unconfirmed. The current interest form is an inquiry only, not confirmed enrollment.
 
-The running photos in `assets/` are supporting editorial imagery, not photographs of the camp or its athletes. The camp poster PDF and its web preview are organizer-provided. Replace generic running photos with approved camp imagery if the organizers provide it. Article content is general information; check linked official sources for current health, eligibility, and financial-aid guidance.
+The running photos in `assets/` are supporting editorial imagery, not photographs of the camp or its athletes. Organizer-provided Team photos and poster are identified in their page context. Article content is general information; check linked official sources for current health, eligibility, and financial-aid guidance.
 
-`styles.css` holds the site-wide layout and responsive styles; `script.js` handles accessible navigation, scroll reveals, and article reading progress. The three training pillars are keyboard-accessible expandable cards with example workouts. The header/footer branding is text-only. The Team page uses organizer-provided photos for Ghazi Hussain, Krish Manne, and Arnav Kochar, with captions based on details supplied by the organizers.
+## Deployment direction
 
-## Run it on your laptop
-
-1. Install Python 3 if it is not already installed.
-2. Open Terminal (macOS/Linux) or PowerShell (Windows), then change directory to this project folder. For example: `cd path/to/Dvtrackcamp`.
-3. Start the local web server:
-   - macOS/Linux: `python3 -m http.server 8000`
-   - Windows: `py -m http.server 8000`
-4. Open `http://localhost:8000` in your browser. Keep the terminal window open while you use the site; press `Ctrl+C` there to stop it.
-
-This is a static site and needs no build step, package installation, or database. To share it publicly, upload the project files (including `assets/`) to a static hosting service such as GitHub Pages, Netlify, or Cloudflare Pages. The server command above is for your own laptop, not public hosting.
+The intended long-term target is GoDaddy Node.js Hosting (subject to confirming the exact plan and included database/environment-variable features). Connect GitHub to the Node.js app, use the active branch, `npm start`, and the host-provided `PORT`. Do not use the earlier Cloudflare Worker `npx wrangler deploy` setup for this Node.js app. Configure actual production secrets in the host dashboard only; never commit them.

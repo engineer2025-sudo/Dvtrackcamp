@@ -23,11 +23,32 @@ test('serves homepage with safe content and security headers', async () => {
   assert.match(await response.text(), /Ready for/);
 });
 
+test('sends HSTS only in production mode', async () => {
+  const original = process.env.NODE_ENV;
+  process.env.NODE_ENV = 'production';
+  try {
+    const response = await fetch(baseUrl);
+    assert.equal(response.headers.get('strict-transport-security'), 'max-age=31536000');
+  } finally {
+    if (original === undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV = original;
+  }
+});
+
 test('health route returns only service status', async () => {
   const response = await fetch(`${baseUrl}/api/health`);
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { ok: true, service: 'dv-track-xc-camp' });
   assert.equal(response.headers.get('cache-control'), 'no-store');
+});
+
+test('rate limits repeated health checks', async () => {
+  let lastResponse;
+  for (let count = 0; count < 121; count += 1) {
+    lastResponse = await fetch(`${baseUrl}/api/health`);
+  }
+  assert.equal(lastResponse.status, 429);
+  assert.equal(lastResponse.headers.get('retry-after'), '60');
 });
 
 test('serves existing pages and poster assets', async () => {

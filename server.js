@@ -20,6 +20,9 @@ function applySecurityHeaders(res) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('X-Frame-Options', 'DENY');
+  if (process.env.NODE_ENV === 'production') {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+  }
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   res.setHeader(
     'Content-Security-Policy',
@@ -28,6 +31,7 @@ function applySecurityHeaders(res) {
 }
 
 function createServer() {
+  const healthWindows = new Map();
   return http.createServer((req, res) => {
     applySecurityHeaders(res);
     let pathname;
@@ -45,6 +49,24 @@ function createServer() {
     }
 
     if (pathname === '/api/health') {
+      const now = Date.now();
+      const client = req.socket.remoteAddress || 'unknown';
+      let window = healthWindows.get(client);
+      if (!window || now - window.startedAt >= 60_000) {
+        window = { startedAt: now, count: 0 };
+        healthWindows.set(client, window);
+        if (healthWindows.size > 1_000) {
+          for (const [address, entry] of healthWindows) {
+            if (now - entry.startedAt >= 60_000) healthWindows.delete(address);
+          }
+        }
+      }
+      window.count += 1;
+      if (window.count > 120) {
+        res.setHeader('Retry-After', '60');
+        res.writeHead(429, { 'Cache-Control': 'no-store' }).end('Too many requests');
+        return;
+      }
       const body = JSON.stringify({ ok: true, service: 'dv-track-xc-camp' });
       res.writeHead(200, {
         'Content-Type': 'application/json; charset=utf-8',

@@ -6,6 +6,7 @@ These polished PDFs are **project-created drafts**, not official CDTFA, school, 
 - `organizer-readiness-form.pdf` — private planning worksheet for the teen organizers and adult sponsor.
 - `guardian-consent-template-draft.pdf` — incomplete draft for adult/facility/insurance/legal review; not a waiver or medical authorization.
 - `incident-response-quick-sheet-draft.pdf` — emergency/security response reminder; adult contacts still need to be filled in privately.
+- `youth-camp-due-diligence.pdf` — researched list of additional safety, legal-classification, insurance, facility, and privacy questions. See the editable/source-linked [`../youth-camp-due-diligence.md`](../youth-camp-due-diligence.md).
 
 Editable tax inquiry and source notes: [`../california-tax-research-and-inquiry.md`](../california-tax-research-and-inquiry.md). Longer operational plan and additional templates: [`../launch-plan.md`](../launch-plan.md), [`../admin-security-access-form.md`](../admin-security-access-form.md), and [`../incident-response-plan.md`](../incident-response-plan.md).
 

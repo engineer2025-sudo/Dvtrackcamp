@@ -133,3 +133,18 @@
 .member-info p.team-caption{font-size:11px;line-height:1.65;color:#69798c;margin:0;max-width:290px}
 @media(max-width:650px){.team-main{padding-top:18px}.team-roster{gap:28px}.team-photo{aspect-ratio:5/3.7}.member-info{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){.team-photo img{transition:none}}
+
+/* A real-people moment brings the homepage back to its organizers. */
+.people-section{border-top:1px solid var(--line)}
+.people-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin:36px 0 30px}
+.people-heading h2{font:700 clamp(42px,5vw,62px)/1 var(--display);letter-spacing:-.04em;color:var(--navy);margin:0}
+.people-heading h2 em{font-style:normal;color:var(--blue)}
+.people-heading>.text-link{margin-bottom:5px}
+.people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.people-card{min-width:0}
+.people-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 38%;border-radius:4px;background:#edf2f7;transition:transform .4s cubic-bezier(.2,.7,.25,1)}
+.people-card:hover img{transform:scale(1.015)}
+.people-card h3{font:700 19px/1.2 var(--display);letter-spacing:-.035em;margin:14px 0 5px;color:var(--navy)}
+.people-card p{font-size:10px;line-height:1.55;color:var(--muted);margin:0}
+@media(max-width:650px){.people-heading{display:block;margin:29px 0 23px}.people-heading>.text-link{display:inline-block;margin-top:16px}.people-grid{grid-template-columns:1fr;gap:23px}.people-card img{aspect-ratio:5/3.4}.people-card h3{margin-top:11px}}
+@media(prefers-reduced-motion:reduce){.people-card img{transition:none}}

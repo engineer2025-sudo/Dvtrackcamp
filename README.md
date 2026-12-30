@@ -27,7 +27,7 @@ Open `http://localhost:3000`. The server uses `PORT` when the host provides it a
 
 `server.js` safely serves the current HTML/CSS/JS/image/PDF files with basic security headers. `GET /api/health` returns a simple health check. `server.test.js` covers the homepage, health route, assets, forbidden paths, and unsupported methods. `npm run build` performs syntax checks.
 
-This is only a foundation. There is no database, registration API, admin account, payment integration, or transactional email yet. Do not collect card or sensitive youth information with this version. See [`docs/platform-architecture.md`](docs/platform-architecture.md) for recommended GoDaddy, Stripe Checkout, transactional email, database, and staged launch planning. See [`docs/security-requirements.md`](docs/security-requirements.md) for the supplied security instructions, current implementation status, and requirements before accepting user data.
+This is only a foundation. There is no database, registration API, admin account, payment integration, or transactional email yet. Do not collect card or sensitive youth information with this version. See [`docs/platform-architecture.md`](docs/platform-architecture.md) for recommended GoDaddy, Stripe Checkout, transactional email, database, and staged launch planning. See [`docs/security-requirements.md`](docs/security-requirements.md) for the supplied security instructions, current implementation status, and requirements before accepting user data. GitHub Actions runs tests, build checks, and npm audit; Dependabot checks npm and Actions updates weekly.
 
 ## Camp details and publishing notes
 
